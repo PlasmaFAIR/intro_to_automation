@@ -67,23 +67,10 @@ argument values can be accessed as a normal attribute:
 "2"
 ```
 
-or we can convert it to a `dict` using the builtin `vars`:
-
-```python
->>> vars(args)
-{'filename': 'some_file.txt', 'count': '2', 'verbose': True}
-```
-
-This can be particularly useful if the command line arguments have the
-same names as your function arguments, as we can use the
-dict-unpacking "double splat" operator:
-
-```python
-do_some_maths(**vars(args))
-```
-
-although you may have to remove or add other arguments. As with
-everything in writing software, it depends!
+There's a _lot_ of things you can do with `argparse`. For a more complete
+walk-through, try the ["Python Module of the Week"
+article][argparse_motw]. PyMotW is a fantastic resource for discovering and
+learning how to use the very powerful Python standard library.
 
 ### Tasks
 
@@ -100,7 +87,7 @@ Don't forget to run the tests!
 3. Parse the arguments and pass them through to `flux_surface`
 4. Try running your program manually and playing with the inputs
 5. We've still got a hardcoded filename -- let the user optionally set it
-   through a `--filename` argument, but have a sensible default.
+   through a `--output` argument, but have a sensible default.
 
 **Bonus:**
 
@@ -128,45 +115,41 @@ your work.
 There are many different file formats that you might consider when
 choosing one for your input files. Some that you might consider:
 
-- JSON: very popular, implementations in most programming languages,
+- [JSON][json]: very popular, implementations in most programming languages,
   but lacks comments and can be difficult for humans to write
-- YAML: also very popular with many implementations, but has several
+- [YAML][yaml]: also very popular with many implementations, but has several
   gotchas and is notoriously complex
-- INI: simple and flexible, with a loose syntax, with many different
+- [INI][ini]: simple and flexible, with a loose syntax, with many different
   dialects or flavours
-- TOML: essentially INI with a formal syntax
+- [TOML][toml]: essentially INI with a formal syntax
 
-We've briefly encountered TOML with our `pyproject.toml`, and from
-Python 3.11 it's in the standard library.
+We've briefly encountered TOML with our `pyproject.toml`, and from Python 3.11
+it's available in the standard library as `tomllib`. It's usually a pretty
+sensible first choice as a format for input files. Deeply nested structures are
+a bit awkward, but otherwise it's general simple and easy enough for humans to
+understand.
 
-For earlier versions of Python, we can use the [`tomli`][tomli]
-library. This is very fast, although the downside is that it can't
-write files. For this exercise, that won't matter.
-
-Using `tomli` is pretty simple: `tomli.load()` works with file handles
+Using `tomllib` is pretty simple: `tomllib.load()` works with file handles
 (as returned from `open` -- but note we need to open in `"rb"` mode)
-and `tomli.loads()` works with strings directly. Both of them return a
+and `tomllib.loads()` works with strings directly. Both of them return a
 Python dict. The simplest way to read a file is like this:
 
 ```python
 with open(filename, "rb") as f:
-    data = tomli.load(f)
+    data = tomllib.load(f)
 ```
 
 ### Tasks
 
-1. Add `tomli` to your project dependencies, and then `pip install`
-   your project to automatically download it
-   - Don't forget to use `--editable` or `-e` while developing!
-2. Add a new argument `--filename` to your `parser`. You'll want to
+1. Add a new argument `--filename` to your `parser`. You'll want to
    pass `default=None` to `add_argument` so that it has some default
    value. The [`argparse`][argparse_default] docs have some more
    information on this argument.
-3. After parsing the command line arguments, if a filename has been
-   passed, use `tomli.load` to read the input file
-4. Extract the Miller parameters from the data, use them instead of
+2. After parsing the command line arguments, if a filename has been
+   passed, use `tomllib.load` to read the input file
+3. Extract the Miller parameters from the data, use them instead of
    the other command line arguments
-   
+
 Here's an example input file that your program should be able to
 handle:
 
@@ -179,6 +162,20 @@ delta = 0.7
 R0 = 3.2
 ```
 
+Loading this with `tomllib.load()` creates a `dict`:
+
+```python
+{
+  "miller": {
+    "A": 2.2,
+    "kappa": 3.0,
+    "delta": 0.7,
+    "R0": 3.2,
+  }
+}
+```
+
+Note the nesting under `"miller"`.
 
 **Bonus:**
 
@@ -186,10 +183,23 @@ R0 = 3.2
   often easier to maintain if you don't repeat yourself.
 - Can you allow command line arguments to override values set in the
   input file?
+- What the advantages and disadvantages of the input file nesting under
+  "miller"?
 
+**Advanced:**
+
+- Consider using a data structure to hold the input parameters. What are the
+  differences between using a `dict` and a `class`? How about a `dataclass`?
+- Are there any advantages to using `pathlib.Path` as the `type` for our
+  `filename` argument?
 
 [argparse]: https://docs.python.org/3/library/argparse.html
 [argparse_default]: https://docs.python.org/3/library/argparse.html#default
 [argparse_type]: https://docs.python.org/3/library/argparse.html#type
+[argparse_motw]: https://pymotw.com/3/argparse/index.html
 [namespace]: https://docs.python.org/3/library/argparse.html#argparse.Namespace
-[tomli]: https://github.com/hukkin/tomli
+[tomllib]: https://docs.python.org/3.11/library/tomllib.html
+[json]: https://www.json.org/json-en.html
+[yaml]: https://yaml.org
+[ini]: https://en.wikipedia.org/wiki/INI_file
+[toml]: https://toml.io/en/

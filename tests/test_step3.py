@@ -5,7 +5,7 @@ import textwrap
 
 def test_command_line_help(tmp_path):
     status = subprocess.run(
-        ["miller", "--help"], cwd=tmp_path, capture_output=True, text=True
+        ["miller", "--help"], check=False, cwd=tmp_path, capture_output=True, text=True
     )
     assert status.returncode == 0, status.stderr
     assert "options:" in status.stdout, "Help argument unsuccessful"
@@ -14,6 +14,7 @@ def test_command_line_help(tmp_path):
 def test_command_line_args(tmp_path):
     status = subprocess.run(
         "miller --delta 0.42 --kappa=1.1",
+        check=False,
         shell=True,
         cwd=tmp_path,
         capture_output=True,
@@ -24,10 +25,11 @@ def test_command_line_args(tmp_path):
     assert figure.is_file(), f"Missing figure at '{figure}'"
 
 
-def test_filename_argument(tmp_path):
+def test_output_argument(tmp_path):
     out_filename = "test_output.png"
     status = subprocess.run(
-        f"miller --filename {out_filename}",
+        f"miller --output {out_filename}",
+        check=False,
         shell=True,
         cwd=tmp_path,
         capture_output=True,
@@ -52,7 +54,11 @@ def test_input_file(tmp_path):
     pathlib.Path(filename).write_text(contents)
 
     status = subprocess.run(
-        ["miller", "--filename", filename], cwd=tmp_path, capture_output=True, text=True
+        ["miller", "--filename", filename],
+        check=False,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
     )
     assert status.returncode == 0, status.stderr
     figure = tmp_path / "miller.png"

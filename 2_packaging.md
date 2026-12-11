@@ -184,13 +184,6 @@ $ uv pip install xarray[parallel]
     - There are a few moving parts to this, and a couple of gotchas around
       editable installs!
 
-> [!NOTE]
-> When starting new projects, check out [`uv
-> init`](https://docs.astral.sh/uv/concepts/projects/init/) to quickly
-> create the basic structure, and [`uv
-> add`](https://docs.astral.sh/uv/concepts/projects/dependencies/#dependency-tables)
-> to manage dependencies!
-
 Virtual environments
 --------------------
 
@@ -267,8 +260,18 @@ tools, and is also easier to get installed along with all of its
 dependencies -- useful not just for other people, but for us too if we
 start using other machines.
 
+## Future Projects
+
+We've gone through the individual steps here manually and one at a time, so that
+have some idea of all the individual pieces. When starting new projects in the
+future though, you can use [`uv init`][uvinit] to quickly create the basic
+structure, and [`uv add`][uvadd] to manage dependencies!
+
+
 
 [PEP621]: https://peps.python.org/pep-0621
 [PEP631]: https://peps.python.org/pep-0631
 [setuptools_scm]: https://github.com/pypa/setuptools_scm/#pyprojecttoml-usage
 [xarray]: https://xarray.dev
+[uvinit]: https://docs.astral.sh/uv/concepts/projects/init/
+[uvadd]: https://docs.astral.sh/uv/concepts/projects/dependencies/#dependency-tables

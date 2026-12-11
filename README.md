@@ -53,17 +53,18 @@ You'll also need to be able to use `git` for version control.
 Overview
 --------
 
-Start by forking this project on GitHub, and cloning it locally. Then
-work through the exercises in each of the subdirectories:
+Start by cloning this project to your computer. Then work through each
+of the exercises:
 
-0. [Setup](0_setup)
-1. [Reusable module](1_resuable_module)
-2. [Packaging](2_packaging)
-3. [Input](3_inputs)
-4. [Testing](4_testing)
+0. [Setup](0_setup.md)
+1. [Reusable module](1_resuable_module.md)
+2. [Packaging](2_packaging.md)
+3. [Input](3_inputs.md)
+4. [Testing](4_testing.md)
 
 You might find it easiest to view the exercises by looking at the
-`README.md` file in each directory on GitHub, rather than locally.
+rendered versions (for example, on GitHub, or with "Markdown Preview"
+mode in VS Code).
 
 Each step comes with a set of tests that you should run after each
 exercise. The tests will start off all failing, and successfully

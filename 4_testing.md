@@ -70,7 +70,7 @@ is a circle.
 
 ### Tasks
 
-1. Create a file in this directory called `test_step4.py`
+1. Create a file in your `test` directory called `test_step4.py`
 2. Write a function `test_circle` that calls `flux_surface` with
    parameters for a circle
    - You might want to plot this beforehand to check you have the

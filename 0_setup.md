@@ -5,6 +5,39 @@ We're going to be mostly using standard Python tools and builtin
 modules, with a couple of exceptions. This brief exercise will make
 sure everything is set up correctly.
 
+Project Setup
+-------------
+
+You're going to use some files from this repo, but work in a separate, clean
+directory.
+
+### Tasks
+
+1. Create a new directory somewhere called something like
+   `miller_project` (or whatever you like!)
+2. Make a new git repo with `git init`
+2. Copy the `miller.py` file into `miller_project`
+3. Copy the whole `tests` directory into `miller_project`
+
+   The resulting directory should look like this, using the `tree` command
+   (if you have it installed):
+
+   ```console
+   $ tree
+   .
+   ├── miller.py
+   └── tests
+       ├── test_step0.py
+       ├── test_step1.py
+       ├── test_step2.py
+       ├── test_step3.py
+       └── test_step5.py
+   ```
+   (for the eagle-eyed, yes `test_step4.py` is deliberately missing!)
+4. Now you can add and commit all these files.
+
+All work will now be done in this directory.
+
 Virtual environments
 --------------------
 

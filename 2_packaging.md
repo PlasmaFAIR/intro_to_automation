@@ -7,43 +7,29 @@ metadata that describes things like their dependencies.
 Project structure
 -----------------
 
-Packages are expected to conform to some kind of minimal project
-structure, depending on exactly what tools you're using. For this,
-we're going to use the very popular `setuptools`, which needs a
-structure that looks something like this at a minimum:
+There are many different ways to structure a project, each with its own
+advantages and disadvantages. We're going to use a fairly conventional one that
+looks roughly like this:
 
 ```
 .
-├── pyproject.toml
-└── package_name
-    └── module_name.py
-```
-
-where `pyproject.toml` contains metadata about the project.
-
-We're actually going to use one more directory to help `setuptools`
-find the right files because this tutorial has some extra directories:
-
-```
-.
+├── LICENSE.md
 ├── pyproject.toml
 ├── README.md
 ├── src
 │   └── miller
 │       └── __init__.py
-├── step1
-│   ├── README.md
+├── tests
 │   └── test_step1.py
 :
 ```
 
-This way, when building the package, only the modules under `src` are
-found, and everything else is automatically ignored. It's still
-possible to use the first layout (without `src`), but it requires some
-manual configuration.
+In this structure, we have some files at the top level that are related to the
+project, but not need for running the actual code. There's a `src` directory,
+which contains our Python code -- this makes it very obvious for tools (and
+people!) where to look for the main bits.
 
 <!-- TODO: README and LICENCE -->
-<!-- TODO: Have students use a subdirectory for the project? -->
 
 We also rename the file to `__init__.py` so that our functions are
 immediately available when we do `import miller`.
@@ -52,7 +38,11 @@ immediately available when we do `import miller`.
 2. Use `git mv` to move `miller.py` under this new directory and
    change its name to `__init__.py`
    - `git mv` both moves a file and stages the change
-3. Don't forget to run the tests and commit!
+3. Add a `README.md`
+   - What's should you include in a minimally useful README?
+4. Add a `LICENSE.md`
+   - Use <https://choosealicense.com> to pick one
+5. Don't forget to run the tests and commit!
 
 **Bonus:**
 

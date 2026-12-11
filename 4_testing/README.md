@@ -139,5 +139,15 @@ our original change correctly.
 
 1. Write a golden answer test for some particular value of $`(A, R_0,
    \kappa, \delta)`$
+2. What are the challenges with your implementation? What are the
+   downsides of golden answer tests in general? Write a short docstring
+   on your test with any pitfalls and things to keep in mind when
+   updating the test.
+
+**Advanced**
+
+- Use [`snaptol`][snaptol] to automate setting up and updating golden
+  answer tests. What problems does it solve? What challenges remain?
 
 [allclose]: https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html
+[snaptol]: https://github.com/PlasmaFAIR/snaptol/

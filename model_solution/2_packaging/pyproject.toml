@@ -1,0 +1,16 @@
+[project]
+name = "miller"
+version = "0.1.0"
+description = "Plot Miller parameterised flux surfaces"
+readme = "README.md"
+authors = [
+    { name = "Peter Hill", email = "peter.hill@york.ac.uk" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy >= 2.2.0",
+    "matplotlib >= 3.10.0",
+]
+
+[project.scripts]
+miller = "miller:main"

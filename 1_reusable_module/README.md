@@ -123,7 +123,7 @@ we run the file as a script_, and is false if we `import` the file as
 a module. In other words, when we run this script from the command
 line:
 
-```bash
+```console
 $ python ./my_script.py
 ```
 

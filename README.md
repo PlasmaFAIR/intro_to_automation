@@ -32,6 +32,16 @@ $ uv --version
 uv 0.5.7
 ```
 
+> [!TIP]
+> `console` blocks like the above show the commands being run after the prompt
+> (`$`), with the terminal output below it:
+> ```console
+> $ ls
+> miller.py README.md
+> ```
+> Bear this in mind if you're copy-pasting commands from these blocks, you only
+> want the rest of the line following the `$`!
+
 You might have a more recent version, that's fine.
 
 You'll also need a moderate amount of Python knowledge. While this

@@ -1,8 +1,8 @@
-from importlib.metadata import entry_points
 import importlib.util
 import pathlib
 import subprocess
 import tomllib
+from importlib.metadata import entry_points
 
 import pytest
 

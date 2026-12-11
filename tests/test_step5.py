@@ -3,7 +3,6 @@ import pathlib
 import subprocess
 import tomllib
 
-
 top_level_dir = pathlib.Path(__file__).parent.parent
 
 
@@ -14,14 +13,14 @@ def test_set_xarray_in_pyproject():
         contents = tomllib.load(f)
 
     dependencies = contents["project"]["dependencies"]
-    has_xarray = any(["xarray" in dep for dep in dependencies])
+    has_xarray = any("xarray" in dep for dep in dependencies)
     assert has_xarray, "Missing 'xarray' from 'project.dependencies'"
 
 
 def test_save_output(tmp_path):
     filename = "test.nc"
     run_miller = subprocess.run(
-        ["miller", "--output", filename], text=True, cwd=tmp_path
+        ["miller", "--output", filename], check=False, text=True, cwd=tmp_path
     )
     assert (
         run_miller.returncode == 0
